@@ -1,0 +1,367 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\F}{\mathcal{F}}
+
+\title[Stationary solutions of the Gaussian star equation]{Stationary solutions of the star equation for Gaussian multiplicative chaos in the subcritical regime}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We study stationary random measures $M$ on $\R^d$ satisfying the star equation $M(dx)\stackrel{\rm law}{=}e^{\omega_t(x)}M^*(e^tdx)$, where $\omega_t=\sigma X_t-at$ with $\sigma=\gamma/\alpha$ and $a=(d+\gamma^2/2)/\alpha$ for a parameter $\alpha\in(0,1]$, $X_t$ is the Gaussian log-correlated field of covariance $\int_0^tk(e^s\,\cdot)\,ds$ built from a compactly supported, nonnegative, Lipschitz kernel $k$, and $M^*$ is an independent copy of $M$. In the subcritical regime $\gamma^2<2d$ we show two things. In the normalized phase every stationary solution is an independent random scalar times Gaussian multiplicative chaos, with no moment assumption. In the dual phase every solution whose restrictions to distant sets are independent, or more generally uniformly mixing, is an $\alpha$-stable random measure over Gaussian multiplicative chaos. Along the way we identify the intensity of atoms of any solution with a finite mean number of atoms of a given size per unit volume, and we show that at criticality such a solution is diffuse.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Fix $0<\alpha\le1$, $0<\gamma\le\sqrt{2d}$ and a nonnegative, compactly supported, Lipschitz, positive definite kernel $k$ on $\R^d$ with $k(0)=1$. Let $(X_t)_{t\ge0}$ be the centred Gaussian field with independent scale increments and covariance
+\[
+\E X_t(x)X_t(y)=K_t(x-y)=\int_0^tk\bigl(e^s(x-y)\bigr)\,ds .
+\]
+Put $\sigma=\gamma/\alpha$, $a=(d+\gamma^2/2)/\alpha$ and $\omega_t(x)=\sigma X_t(x)-at$. A stationary positive Radon measure $M$ on $\R^d$ is a solution of the \emph{star equation} if for every $t>0$
+\begin{equation}\label{eq:star}
+M(dx)\ \stackrel{\rm law}{=}\ e^{\omega_t(x)}M^*(e^tdx),
+\end{equation}
+where $M^*$ is an independent copy of $M$, independent of $X_t$, and $M^*(e^tdx)$ denotes the measure $A\mapsto M^*(e^tA)$. Write $G_{b,t}(dx)=e^{bX_t(x)-b^2t/2}dx$. For $b<\sqrt{2d}$, $G_{b,t}$ converges in $L^1$ on bounded boxes to a diffuse random measure $G_b$, Gaussian multiplicative chaos, with mean Lebesgue measure; for $b\ge\sqrt{2d}$ it converges to zero almost surely~\cite[Sections~2 and~6]{RV14}, \cite[Section~4.3]{DRSV14}.
+
+The equation~\eqref{eq:star} was introduced as the characterising property of log-normal $\star$-scale invariant random measures. Allez, Rhodes and Vargas~\cite{ARV} classified its solutions in the normalized phase $\alpha=1$ under a moment of order $1+\delta$: they are $YG_\gamma$ with $Y$ an independent random scalar. Rhodes, Sohier and Vargas~\cite{RSV14} treated L\'evy multiplicative chaos. In the dual phase $0<\alpha<1$, Barral, Jin, Rhodes and Vargas~\cite{BJRV} constructed solutions as $\alpha$-stable random measures over Gaussian multiplicative chaos. Duplantier, Rhodes, Sheffield and Vargas~\cite[Section~4.1]{DRSV14} and Rhodes and Vargas~\cite[Conjecture~6.4, numbering of arXiv:1305.6221]{RV14} conjectured a full classification of solutions in four regimes. The discrete analogue, the fixed points of the smoothing transform, is classical~\cite{DL83,ABM12}.
+
+\begin{theorem}\label{thm:normalized}
+Let $\alpha=1$ and $\gamma^2<2d$. Every stationary solution of~\eqref{eq:star} has the law of $YG_\gamma$, where $Y\ge0$ is an almost surely finite random variable independent of $G_\gamma$. If $M$ is ergodic, $Y=\E M([0,1)^d)<\infty$. Conversely every such $YG_\gamma$ is a solution.
+\end{theorem}
+
+\begin{theorem}\label{thm:dual}
+Let $0<\alpha<1$ and $\gamma^2<2d$, and let $M$ be a stationary solution of~\eqref{eq:star} whose restrictions to sets at distance greater than some $R$ are independent (including restrictions to finite unions of sets), or more generally which is uniformly mixing in the sense of Section~\ref{sec:mixing}. Then there is a deterministic $c\ge0$ such that, in the coupling of Section~\ref{sec:intensity}, for every continuous compactly supported $f\ge0$,
+\begin{equation}\label{eq:stable}
+\E\bigl[e^{-M(f)}\bigm|\F_\infty\bigr]=\exp\Bigl[-\frac{c\,\Gamma(1-\alpha)}{\alpha}\int f(x)^\alpha\,G_\gamma(dx)\Bigr].
+\end{equation}
+In particular $M$ is purely atomic, and if $c>0$ then $\Pb(M([0,1)^d)>u)\sim(c/\alpha)u^{-\alpha}$ as $u\to\infty$.
+\end{theorem}
+
+For ergodic solutions and smooth radial kernels, Theorem~\ref{thm:normalized} is~\cite[Theorem~1.5]{Shm26}, which removes the moment assumption of~\cite{ARV}. Theorem~\ref{thm:normalized} extends it to non-ergodic solutions, where the scalar $Y$ is random, and to Lipschitz, possibly anisotropic kernels; the proof takes a different route, through $L^p$ martingale bounds over the scales. Theorem~\ref{thm:dual} proves the dual subcritical case of the conjecture of~\cite[Section~4.1]{DRSV14} under the independence of restrictions to distant sets, which is a little stronger than the independence of the masses of distant sets used there to define short range, and with the multiplier fixed by $k$ and $\alpha$. Uniform mixing in the sense of Section~\ref{sec:mixing} is a strong hypothesis: by Lemma~\ref{lem:rho} and~\cite{Bra93} it is equivalent to $\rho^*$-mixing. It cannot be replaced by mixing of restrictions to pairs of balls of fixed radius: for $d\ge2$ and $\sigma<1$ the solution of~\cite[Theorem~1.1]{Shm26} is stationary, ergodic, nonzero and atomless, its kernel is of the kind considered here, and its restrictions to two balls of fixed radius at distance $R$ have total variation dependence $O(R^{-2(d-1)})$, so by Theorem~\ref{thm:dual} it is not uniformly mixing. The $\alpha$-stable random measure over $G_\gamma$ satisfies the independence hypothesis of Theorem~\ref{thm:dual} with $R$ the range of $k$, and it solves~\eqref{eq:star} by~\cite{BJRV}, so Theorem~\ref{thm:dual} is a characterisation.
+
+The proofs rest on a coupling of the solution with infinitely many scale layers (Section~\ref{sec:intensity}). In it the conditional intensity of atoms, given the first $n$ layers, is a combination of chaos measures $G_{q\sigma,n}$, where $q$ runs over the roots of $(\sigma^2/2)q^2-aq+d=0$, namely $q=\alpha$ and $q=\beta=2d\alpha/\gamma^2$. Since $\beta\sigma=2d/\gamma>\sqrt{2d}$, the chaos for the second root dies, and uniform integrability removes it. For the dual phase without moment assumptions the main step is a bound on averages of the normalized tail $H(y)=e^{\alpha y}\Pb(M([0,1)^d)>e^y)$ over windows of width of order $\sqrt y$ (Section~\ref{sec:shortrange}), obtained by counting cells of the unit cube at which the coarse field is near $\gamma n$.
+
+\section{Atoms and their intensity}\label{sec:intensity}
+
+\begin{remark}\label{rem:gmc}
+The facts on $G_{b,t}$ quoted above are proved in~\cite{RV14,DRSV14} for kernels of the form $\log_+(1/|x|)+g$ with $g$ bounded and continuous, and for $C^1$ kernels. For a nonnegative, compactly supported, Lipschitz, possibly anisotropic $k$, the kernel $K_\infty$ differs from such a kernel by a bounded amount, and the facts transfer by Kahane's convexity inequality~\cite{Kah85}, as in the comparison with cascades in the proof of~\cite[Proposition~19]{DRSV14}, which needs only $K_t(h)\ge\min(t,\log(1/|h|))-C$. For the subcritical convergence and the diffuseness of $G_\gamma$ the computation in the proof of Proposition~\ref{prop:homog} with Lebesgue measure as input gives $L^p$-Cauchy convergence of $G_{b,n}(f)$ for $pb^2<2d$, using $K_t(h)\le\min(t,\log_+(R_k/|h|))$, and the same moment bound gives diffuseness.
+\end{remark}
+
+Let $\Xi=\sum_{x:\,M\{x\}>0}\delta_{(x,M\{x\})}$ be the point process of atoms and their masses, and $Q=[0,1)^d$. We sometimes assume
+\begin{equation}\label{eq:count}
+\E\,\Xi\bigl(Q\times(u,v)\bigr)<\infty\qquad\text{for some }0<u<v<\infty.
+\end{equation}
+
+\textbf{The layered coupling.} For $n\ge1$ take an independent copy of $M$ and $n$ independent copies of the unit scale field $X_1$. Composing the one-step transformations~\eqref{eq:star} with $t=1$, from the finest layer to the coarsest, evaluating layer $j$ at the correspondingly dilated position, produces a measure with the law of $M$, by~\eqref{eq:star}. Deleting the deepest layer leaves the joint law of the output and the remaining layers unchanged, so by consistency there is one measure $M$ together with an infinite sequence of layers. Let $\F_n$ be generated by the first $n$ layers and $\F_\infty=\bigvee_n\F_n$. Given $\F_n$, $M$ is the transform of an independent copy at depth $n$, and the sum of the first $n$ layers has the covariance $K_n$; we write it $X_n$.
+
+\begin{lemma}\label{lem:ode}
+Assume~\eqref{eq:count}. Then $\E\Xi(dx,dw)=dx\,\nu(dw)$, and in the variable $z=\log w$ the measure $\nu$ has a smooth density $\rho$ solving
+\[
+\frac{\sigma^2}{2}\rho''+a\rho'+d\rho=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Under~\eqref{eq:star} an atom of $M^*$ at $y$ with log mass $z^*$ becomes an atom of $M$ at $e^{-t}y$ with log mass $z^*+\sigma X_t(e^{-t}y)-at$, whose law given $z^*$ is $N(-at,\sigma^2t)$, independent of $M^*$; distinct atoms stay distinct. Since the landing probability in $(\log u,\log v)$ after time $1$ is bounded below uniformly over a compact set of initial log masses, \eqref{eq:count} and~\eqref{eq:star} applied to $Q$ give a finite mean count for every bounded interval of log masses, and stationarity gives the form $dx\,\nu(dz)$. Comparing the unit cube with the cube $e^tQ$ of volume $e^{dt}$,
+\begin{equation}\label{eq:nu}
+\nu=e^{dt}\,\nu*N(-at,\sigma^2t)\qquad(t>0).
+\end{equation}
+Fix $T>0$ and a compact interval $J$. By~\eqref{eq:nu} at time $T$, $\int\nu(dz')\,\Pb(z'+N(-aT,\sigma^2T)\in J)<\infty$. For $t$ in a neighbourhood of $t_0\in(0,T/2)$ and $z$ in a compact set, the Gaussian density of $N(-at,\sigma^2t)$ at $z-z'$, its first two derivatives in $z$ and its first derivative in $t$ are bounded, as functions of $z'$, by a constant times that landing probability, because the smaller variance decays faster in both tails and absorbs polynomial and exponential-linear factors. Hence $e^{dt}\nu*N(-at,\sigma^2t)$ has a smooth density, which by~\eqref{eq:nu} does not depend on $t$, and differentiating in $t$ with the forward heat equation for drift $-a$ and variance $\sigma^2$ gives the equation.
+\end{proof}
+
+The solutions are $e^{-qz}$ with $\tfrac{\sigma^2}2q^2-aq+d=0$. Substituting $q=\alpha$ gives $\gamma^2/2-(d+\gamma^2/2)+d=0$, and the product of the roots is $2d/\sigma^2=2d\alpha^2/\gamma^2$, so the other root is $\beta=2d\alpha/\gamma^2$. If $\gamma^2<2d$ then $\beta>\alpha$ and $\rho=c_\alpha e^{-\alpha z}+c_\beta e^{-\beta z}$ with $c_\alpha,c_\beta\ge0$, by looking at $z\to+\infty$ and $z\to-\infty$. If $\gamma^2=2d$ the root is double and positivity forces $\rho=c\,e^{-\alpha z}$.
+
+\begin{proposition}\label{prop:intensity}
+Assume~\eqref{eq:count}. If $\gamma^2<2d$ there is $c\ge0$ with $\E\Xi(dx,dw)=c\,dx\,w^{-1-\alpha}dw$, and in the layered coupling $\E[\Xi(dx,dw)\mid\F_\infty]=c\,G_\gamma(dx)\,w^{-1-\alpha}dw$. If $\gamma^2=2d$ then $M$ has no atoms. Neither statement uses ergodicity or mixing.
+\end{proposition}
+
+\begin{proof}
+Given $\F_n$, an input intensity $c_q e^{-qz}dz\,dy$ is carried by the transform at depth $n$ to
+\[
+c_q\,e^{dn+q\omega_n(x)}\,dx\,e^{-qz}dz=c_q\,G_{q\sigma,n}(dx)\,e^{-qz}dz,
+\]
+because $d-qa+q^2\sigma^2/2=0$ at a root. On a bounded box and a compact interval of log masses the sum of these terms is $\E[N\mid\F_n]$ for one integrable count $N$, so the family is uniformly integrable over $n$, and so is each nonnegative term. For $q=\beta$ we have $\beta\sigma=2d/\gamma>\sqrt{2d}$, so $G_{\beta\sigma,n}$ of the box tends to zero almost surely while its mean is the volume; uniform integrability forces $c_\beta=0$. At $\gamma^2=2d$ the single term has $\alpha\sigma=\gamma=\sqrt{2d}$ and the same argument gives $c=0$, so there are no atoms in any mass window, hence none at all. For $\gamma^2<2d$ the remaining term converges in $L^1$ to $c\,G_\gamma$, by Remark~\ref{rem:gmc} and martingale convergence; a countable determining family of rectangles gives the identity of measures, and $e^{-\alpha z}dz=w^{-1-\alpha}dw$.
+\end{proof}
+
+\section{The Cox law under independence at a distance}\label{sec:cox}
+
+\begin{proposition}\label{prop:cox}
+Assume~\eqref{eq:count}, $\gamma^2<2d$, and that restrictions of $M$ to sets at distance greater than $R$ are independent. Then conditionally on $\F_\infty$, $\Xi$ is a Poisson process with intensity $c\,G_\gamma(dx)w^{-1-\alpha}dw$. Consequently for $0<\alpha<1$ the atomic part $M_{\rm at}$ satisfies~\eqref{eq:stable}, and for $\alpha=1$ we have $c=0$.
+\end{proposition}
+
+\begin{proof}
+Take bounded observables of the marked configuration in finitely many boxes at mutual distance at least $\delta>0$. Given $\F_n$, they are functions of the independent input in sets at distance at least $e^n\delta$, so for $e^n\delta>R$ their conditional joint expectation factorizes. Bounded martingale convergence gives the factorization given $\F_\infty$; rational boxes and a countable determining class suffice, and grid cells are handled by shrinking their interiors, since the conditional mean $cG_\gamma$ charges no deterministic face.
+
+Fix a bounded box and a compact mark interval away from zero; conditionally on $\F_\infty$ the points there are finitely many, with distinct positions and finite conditional mean. For bounded $g\ge0$ supported there let $h=1-e^{-g}$, and for a dyadic cell $C$ let $p_C=\E[1-e^{-\Xi(g1_C)}\mid\F_\infty]$. By the factorization the conditional Laplace functional is $\prod_C(1-p_C)$. Since $|1-e^{-\Xi(g1_C)}-\Xi(h1_C)|\le\Xi(C)\mathbf 1\{\Xi(C)\ge2\}$, the difference between $\sum_Cp_C$ and $\E[\Xi(h)\mid\F_\infty]$ is at most the conditional mean number of points in cells with at least two points, which tends to zero as the cells shrink, by dominated convergence. Also $\max_Cp_C\to0$ because the conditional mean is diffuse. Taking logarithms gives the Poisson Laplace functional with the intensity of Proposition~\ref{prop:intensity}; exhausting the mark space gives the Cox law. Integrating $1-e^{-wf(x)}$ against $c\,w^{-1-\alpha}dw$ gives~\eqref{eq:stable}. At $\alpha=1$ that integral diverges at $w=0$ wherever $f>0$, so $c>0$ would make $M$ infinite on a compact set with positive probability.
+\end{proof}
+
+\begin{lemma}\label{lem:diffuse}
+Let $0<\alpha<1$. A diffuse component of $M$ with finite mean intensity is zero; this needs no mixing.
+\end{lemma}
+
+\begin{proof}
+Multiplication by the positive continuous field preserves the split into diffuse and atomic parts, so the diffuse part $M_{\rm dif}$ satisfies~\eqref{eq:star} on its own in law, and its mean intensity $\rho\,dx$ satisfies $\rho=\rho\exp[(d-a+\sigma^2/2)t]$. A nonzero $\rho$ requires $q=1$ to be a root of $\tfrac{\sigma^2}2q^2-aq+d$; since $\alpha<1$ is a root, this means $\beta=1$, so $\sigma=2d/\gamma>\sqrt{2d}$. Given $\F_n$ the conditional mean of $M_{\rm dif}$ is $\rho\,G_{\sigma,n}$, which tends to zero almost surely with constant mean, contradicting uniform integrability.
+\end{proof}
+
+\section{A microscopic tail bound identifies the law}\label{sec:tail}
+
+\begin{proposition}\label{prop:tail}
+Let $0<\alpha<1$, $\gamma^2<2d$ and suppose $M$ satisfies the independence hypothesis of Proposition~\ref{prop:cox}. If there is $C_2<\infty$ such that for every cube $C$ of side $e^{-t}$, $t\ge1$, and every $0<u\le1$,
+\begin{equation}\label{eq:micro}
+\Pb(M(C)>u)\le C_2\,e^{-dt}u^{-\alpha},
+\end{equation}
+then $M$ is purely atomic, satisfies~\eqref{eq:count}, and has the law~\eqref{eq:stable}. Conversely, a measure with law~\eqref{eq:stable} has $\sup_uu^\alpha\Pb(M(Q)>u)<\infty$, and if $c>0$ then $u^\alpha\Pb(M(Q)>u)\to c/\alpha$.
+\end{proposition}
+
+\begin{proof}
+In a dyadic partition of $Q$ into cells $C$ of side $e^{-t}$, every atom of mass greater than $1$ eventually has its own cell, so by Fatou's lemma and~\eqref{eq:micro} with $u=1$, $\E\,\Xi(Q\times(1,\infty))\le C_2$, which gives~\eqref{eq:count}. For $0<\delta\le1$ put $S_t=\sum_C\min(M(C),\delta)$. By~\eqref{eq:micro},
+\[
+\E S_t\le C_2\int_0^\delta u^{-\alpha}\,du=\frac{C_2}{1-\alpha}\,\delta^{1-\alpha}.
+\]
+The largest diffuse mass of a cell tends to zero as the cells shrink (otherwise compactness gives an atom), so eventually $\min(M(C),\delta)\ge M_{\rm dif}(C)$ in every cell, and Fatou gives $\E M_{\rm dif}(Q)\le C_2\delta^{1-\alpha}/(1-\alpha)$. Letting $\delta\to0$, $M$ is purely atomic, and Proposition~\ref{prop:cox} gives~\eqref{eq:stable}.
+
+For the converse let $a_0=c\Gamma(1-\alpha)/\alpha$. By~\eqref{eq:stable} with $f=s\mathbf 1_Q$ (approximated by continuous functions), $1-\E e^{-sM(Q)}=\E[1-e^{-a_0s^\alpha G_\gamma(Q)}]\le a_0s^\alpha$, and $1-e^{-sM(Q)}\ge(1-e^{-1})\mathbf 1\{M(Q)>1/s\}$ gives the uniform tail bound. If $c>0$, dominated convergence and $\E G_\gamma(Q)=1$ give $1-\E e^{-sM(Q)}\sim a_0s^\alpha$ as $s\to0$, and since $1-\E e^{-sM(Q)}=s\int_0^\infty e^{-su}\Pb(M(Q)>u)\,du$, the monotone Tauberian theorem and the monotone density theorem~\cite[Theorems~1.7.1 and~1.7.2]{BGT87} gives $u^\alpha\Pb(M(Q)>u)\to a_0/\Gamma(1-\alpha)=c/\alpha$.
+\end{proof}
+
+The bound~\eqref{eq:micro} follows from a macroscopic bound $\sup_uu^\alpha\Pb(M(Q)>u)<\infty$ by~\eqref{eq:star} and a uniform estimate for the supremum of the field on a small cube (the computation in the proof of Proposition~\ref{prop:micro} below with $H$ bounded). The next section obtains it from the star equation alone.
+
+\section{Independence at a distance: the averaged tail}\label{sec:shortrange}
+
+In this section $0<\alpha<1$, $\gamma^2<2d$ and the restrictions of $M$ to sets at distance greater than $R$ are independent. Let $T=M(Q)$, which is finite almost surely, and put
+\[
+v=a-\sigma\gamma=\frac{d-\gamma^2/2}{\alpha}>0,\qquad H(y)=e^{\alpha y}\,\Pb(T>e^y).
+\]
+
+\textbf{Counting cells.} For an integer $n\ge1$ let $C_i=x_i+e^{-n}Q$ be the cubes inside $Q$ with lower corners on the lattice $b\,e^{-n}\mathbb Z^d$, for a fixed integer $b>R+2\sqrt d$; there are between two constant multiples of $e^{dn}$ of them, and the input measures on the unit cubes $e^nC_i$ are jointly independent and independent of the field. For integers $|m|\le\sqrt n$ let $N_{n,m}$ count the cells with
+\[
+X_n(x_i)\in[\gamma n+m,\gamma n+m+1),\qquad \inf_{C_i}X_n\ge X_n(x_i)-D,
+\]
+for a constant $D$ fixed below, and put $A_{n,m}=\sqrt n\,e^{-dn+\gamma^2n/2+\gamma m}N_{n,m}$.
+
+\begin{lemma}\label{lem:cells}
+There are $D$, $c_1,C_1>0$ and $1<p\le2$ such that $\E A_{n,m}\ge c_1$ and $\|A_{n,m}\|_p\le C_1$ for all large $n$ and $|m|\le\sqrt n$.
+\end{lemma}
+
+\begin{proof}
+Given $X_n(x_i)=z$ in the displayed interval, the conditional mean of $X_n(x)-z$ on the cell is $(K_n(x-x_i)-n)z/n$, bounded in absolute value since $|z|/n\le\gamma+2$ and $|K_n(x-x_i)-n|\le\mathrm{Lip}(k)\sqrt d$, and the centred increments have variance at most that of the unconditional ones. A dyadic chaining bound for the supremum (as in the proof of Proposition~\ref{prop:micro}; see~\cite[Theorem~1.3.3]{AT07}) gives probability at least $1/2$ for the infimum condition when $D$ is large. The one-point density at $z=\gamma n+m+s$, $0\le s\le1$, times $\sqrt n\,e^{\gamma^2n/2+\gamma m}$, equals $(2\pi)^{-1/2}e^{-\gamma s-(m+s)^2/(2n)}$, which is bounded below for $|m|\le\sqrt n$. Summing over cells gives the lower bound.
+
+For the upper bound drop the infimum condition. Then $A_{n,m}\le\sqrt n\,F$ with
+\[
+F=e^{-dn}\sum_iW_n(x_i)\mathbf 1\{X_n(x_i)-\gamma n\in I_m\},
+\]
+where $I_m=[m,m+1)$ and $W_j=e^{\gamma X_j-\gamma^2j/2}$, since $W_n\ge e^{\gamma^2n/2+\gamma m}$ on the indicator. Let $L_j=\E[F\mid\F_j]$. Tilting the remaining one-point increment,
+\[
+L_j=e^{-dn}\sum_iW_j(x_i)\,\Pb\bigl(X_j(x_i)-\gamma j+B_{n-j}\in I_m\bigm|\F_j\bigr),
+\]
+with $B_s$ an independent $N(0,s)$, and the interval probability is at most $C/\sqrt{1+n-j}$. Colour the cubes of side $e^{-j}$ periodically so that cubes of one colour are farther apart than the range of $k$ times $e^{-j}$; within one colour the contributions to $L_{j+1}-L_j$ are conditionally independent and centred. Each cube carries counting mass at most $Ce^{-dj}$, and $\E W_j^p=e^{p(p-1)\gamma^2j/2}$. By the von Bahr--Esseen inequality~\cite{vBE65},
+\[
+\|L_{j+1}-L_j\|_p\le C\,\frac{e^{-\kappa j/p}}{\sqrt{1+n-j}},\qquad\kappa=(p-1)\Bigl(d-\frac{p\gamma^2}{2}\Bigr)>0
+\]
+for $p>1$ close to $1$. The terms with $j\le n/2$ sum to $O(n^{-1/2})$, the others are exponentially small, and $L_0=O(n^{-1/2})$. Hence $\|F\|_p=O(n^{-1/2})$.
+\end{proof}
+
+\begin{lemma}\label{lem:avg}
+There are $C$ and $\epsilon>0$ such that $\int_{s-\epsilon\sqrt s}^{s+\epsilon\sqrt s}H(y)\,dy\le C\sqrt s$ for all large $s$.
+\end{lemma}
+
+\begin{proof}
+Fix $B>0$. On a cell counted by $N_{n,m}$, \eqref{eq:star} with $t=n$ gives $M(C_i)\ge e^{\sigma(\gamma n+m-D)-an}T_i^*$, where $T_i^*$ is the input mass of the unit cube $e^nC_i$. So $M(C_i)>B$ whenever $T_i^*>e^{y_m}$, $y_m=vn-\sigma m+\log B+\sigma D$. Put $p_m=\Pb(T>e^{y_m})$ and $S=\sum_mp_mN_{n,m}$. The inputs are conditionally independent given the field, so $\Pb(T>B)\ge\E(1-e^{-S})$. Let
+\[
+U_n=n^{-1/2}\sum_{|m|\le\sqrt n}e^{(d-\gamma^2/2)n-\gamma m}p_m .
+\]
+By Lemma~\ref{lem:cells}, $\E S\ge c_1U_n$ and $\|S\|_p\le C_1U_n$, so by H\"older's inequality $\Pb(S>c_1U_n/2)\ge\vartheta:=(c_1/(2C_1))^{p/(p-1)}$, whence $\E(1-e^{-S})\ge\vartheta(1-e^{-c_1U_n/2})$. Choose $B$ with $\Pb(T>B)<\vartheta/2$; then $U_n\le2\log2/c_1$. Since $\alpha v=d-\gamma^2/2$ and $\alpha\sigma=\gamma$, $H(y_m)=B^\alpha e^{\alpha\sigma D}e^{(d-\gamma^2/2)n-\gamma m}p_m$, so $n^{-1/2}\sum_{|m|\le\sqrt n}H(y_m)\le C_B$. The points $y_m$ are spaced by $\sigma$, and monotonicity of the tail gives $H(y)\le e^{\alpha\sigma}H(y_m)$ for $y_m\le y\le y_m+\sigma$. The window centres $vn+\log B+\sigma D$ are spaced by $v$, so for large $s$ the nearest window contains $[s-\epsilon\sqrt s,s+\epsilon\sqrt s]$ for a fixed $\epsilon>0$, which gives the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:micro}
+Under the hypotheses of this section, \eqref{eq:micro} holds.
+\end{proposition}
+
+\begin{proof}
+First, for $A>0$, $s\le At$ and $t\ge1$, $\E H(s+\sigma\sqrt t\,Z)\le C_A$ with $Z\sim N(0,1)$: Lemma~\ref{lem:avg} and the boundedness of $H$ on half-lines bounded above give $\int_l^rH\le C\{(r-l)+1+\sqrt{r_+}\}$, and splitting the Gaussian integral into intervals of length $\sqrt t$ indexed by $k$ gives terms bounded by $C_A(1+\sqrt{|k|+1})e^{-ck^2}$.
+
+Let $C$ be a cube of side $e^{-t}$ with corner $x_0$. By~\eqref{eq:star}, $M(C)\le e^{\sigma\sup_CX_t-at}T^*$ with $T^*$ independent of the field and distributed as $T$. Write $z=X_t(x_0)$ and fix $J>\sqrt{2d}$; the event $|z|>Jt$ has probability at most $2e^{-J^2t/2}$, which is of the required order. On $|z|\le Jt$, the conditional mean of $X_t(x)-z$ on $C$ is bounded, the increments of the centred field have variance at most $2\mathrm{Lip}(k)e^t|x-x'|$, and a dyadic chaining bound shows that the conditional probability that $\sup_C(X_t-z)\in[j,j+1)$ is at most $b_j=\min(1,Ce^{-c(j-C_J)_+^2})$. In bin $j$ replace the threshold for $T^*$ by $ue^{at-\sigma z-\sigma(j+1)}$ and integrate $z$ against its unconditional law. Completing the square under the tilt $e^{\gamma z-\gamma^2t/2}$ (recall $\alpha\sigma=\gamma$ and $\alpha a-\gamma^2/2=d$) bounds the contribution of bin $j$ by
+\[
+b_j\,e^{-dt}u^{-\alpha}e^{\gamma(j+1)}\,\E H\bigl(vt+\log u-\sigma(j+1)+\sigma\sqrt t\,Z\bigr).
+\]
+Every centre here is at most $vt$, so the expectation is bounded by the first paragraph, and $\sum_jb_je^{\gamma(j+1)}<\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual} under independence at a distance]
+Propositions~\ref{prop:micro} and~\ref{prop:tail}.
+\end{proof}
+
+\section{Uniform mixing}\label{sec:mixing}
+
+Let $\eta(r)$ be the supremum of $|\Pb(E\cap F)-\Pb(E)\Pb(F)|$ over events $E,F$ determined by the restrictions of $M$ to bounded sets, each possibly a finite union of arbitrarily many pieces, at distance at least $r$. We say $M$ is uniformly mixing if $\eta(r)\to0$.
+
+\begin{lemma}\label{lem:rho}
+If $\eta(r)<1/4$, then for bounded $U,V$ of positive variance determined by restrictions to two sets at distance at least $r$, $|\mathrm{Corr}(U,V)|\le\rho:=\sin(2\pi\eta(r))<1$. Consequently, for centred bounded $U_i$ determined by restrictions to finitely many mutually $r$-separated sets, $\mathrm{Var}\sum_iU_i\le\frac{1+\rho}{1-\rho}\sum_i\mathrm{Var}\,U_i$.
+\end{lemma}
+
+\begin{proof}
+This is a form of Bradley's theorem~\cite[Theorem~1]{Bra93}; we include the short argument for the setting here. Translate the pair of sets $h$ times, far apart. By stationarity and uniform mixing the $h$ translated pairs converge in law to independent copies of $(U,V)$, and the union of the $U$-sets and the union of the $V$-sets remain $r$-separated. So the covariance of $[0,1]$-valued continuous functions of the two normalised sums is at most $\eta(r)$ in the limit, and by the bivariate central limit theorem the sums converge to a normal pair with correlation $\mathrm{Corr}(U,V)$. Applying this to approximations of the indicators of the upper half-lines, whose covariance for a normal pair with correlation $\varrho$ is $\arcsin(\varrho)/(2\pi)$, gives the first claim. For the second, split the indices into two groups by independent fair coins and let $A,B$ be the two sums; then $2\mathrm{Cov}(A,B)\le\rho(\mathrm{Var}A+\mathrm{Var}B)$, and averaging over the coins gives $(V-D_0)/2\le\rho(V+D_0)/2$ with $V=\mathrm{Var}\sum U_i$ and $D_0=\sum\mathrm{Var}\,U_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual} under uniform mixing]
+Choose $r$ with $\eta(r)<1/4$ and take $b>r+2\sqrt d$ in Section~\ref{sec:shortrange}. Given the field, the number $Z$ of exceedances $T_i^*>e^{y_m}$ on the counted cells has conditional mean $S$ and, by Lemma~\ref{lem:rho} applied to the centred indicators, conditional variance at most $C_\rho S$. By the Cauchy--Schwarz inequality the conditional probability of at least one exceedance is at least $S/(S+C_\rho)$, which replaces $1-e^{-S}$ in the proof of Lemma~\ref{lem:avg}; the rest of Section~\ref{sec:shortrange} is unchanged. In Proposition~\ref{prop:cox} the factorization given $\F_n$ holds up to an error at most the number of splits times $\eta(e^n\delta)$, which tends to zero, so it again passes to $\F_\infty$.
+\end{proof}
+
+\section{The normalized phase}\label{sec:normalized}
+
+In this section $\alpha=1$, so $\sigma=\gamma$, $a=d+\gamma^2/2$, and~\eqref{eq:star} reads $M\stackrel{\rm law}{=}W_t\,dH_t$ with $W_t=e^{\gamma X_t-\gamma^2t/2}$, $H=M^*$ and $H_t(A)=e^{-dt}H(e^tA)$.
+
+\begin{proposition}\label{prop:homog}
+Let $H$ be a stationary positive Radon measure independent of the field with $\E H(Q)<\infty$, and let $Y$ be the conditional intensity of $H$ given its invariant $\sigma$-field. For every $f\in C_c(\R^d)$, $\int fW_n\,dH_n\to Y\,G_\gamma(f)$ in $L^1$.
+\end{proposition}
+
+\begin{proof}
+For $L\ge1$ let $H^{(L)}(dx)=\min\bigl(1,L/H(B(x,2\sqrt d))\bigr)H(dx)$. This is stationary, increases to $H$, and gives every unit cube mass at most $L$, because the ball contains the cube for each of its points. So $B_n(A)=e^{-dn}H^{(L)}(e^nA)$ satisfies $B_n(C)\le2^dLe^{-dj}$ for cubes of side $e^{-j}$, $0\le j\le n$. Independence and $\E W_n=1$ bound the cost of the truncation by $\|f\|_1\,\E[(H-H^{(L)})(Q)]$, uniformly in $n$.
+
+Choose $1<p\le2$ with $p\gamma^2<2d$ and $\kappa=(p-1)(d-p\gamma^2/2)>0$. Colouring the cubes of side $e^{-j}$ as before, the integrals of $f(W_{j+1}-W_j)$ over cubes of one colour are conditionally independent and centred given $H$ and $X_j$, and $W_{j+1}-W_j=W_j(e^{\gamma\Delta-\gamma^2/2}-1)$ with $\Delta$ a standard normal increment. Jensen's inequality on each cube and the von Bahr--Esseen inequality give $\E|\int f(W_{j+1}-W_j)\,dB_n|^p\le C L^pe^{-\kappa j}$, hence $\|\int f(W_n-W_m)\,dB_n\|_p\le C'Le^{-\kappa m/p}$ for $n\ge m$.
+
+At fixed $L$ and $m$, the spatial ergodic theorem for stationary random measures along dilated boxes~\cite{NZ79} gives $B_n\to Y_L\,dx$ vaguely almost surely, where $Y_L$ is the conditional intensity of $H^{(L)}$ given the invariant $\sigma$-field (see~\cite{Fag} for a weighted version); with the continuous independent weight $fW_m$, the mass cap and Fernique's theorem~\cite{Fer70} for $\sup W_m$, this gives $\int fW_m\,dB_n\to Y_LG_{\gamma,m}(f)$ in $L^1$. Let $n\to\infty$, then $m\to\infty$ using $G_{\gamma,m}(f)\to G_\gamma(f)$ in $L^1$, then $L\to\infty$ using $Y_L\uparrow Y$ in $L^1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:normalized}]
+Let $M$ be a stationary solution and apply the construction to $H=M$ itself, possibly with $\E M(Q)=\infty$. Put $Y_L=\E[H^{(L)}(Q)\mid\mathcal I]$ and $Y=\lim_LY_L=\E[H(Q)\mid\mathcal I]\in[0,\infty]$. For continuous compactly supported $f\ge0$ of positive integral, $V_n=\int fW_n\,dH_n$ has the law of $M(f)$ by~\eqref{eq:star}, and it dominates the same integral against $H^{(L)}$, which converges in $L^1$ to $Y_LG_\gamma(f)$. Hence $\Pb(M(f)>b)\ge\Pb(Y_LG_\gamma(f)>b)$ for every $b$; letting $L$ and then $b$ tend to infinity, local finiteness of $M$ and independence of $Y$ and $G_\gamma$, with $\Pb(G_\gamma(f)>0)>0$, give $\Pb(Y=\infty)=0$. Apply Proposition~\ref{prop:homog} to the stationary input $H\mathbf 1\{Y\le K\}$, whose unit-cube mean is at most $K$ (the event is invariant). Outside an event of probability $\Pb(Y>K)$ both $V_n$ and $YG_\gamma(f)$ agree with their localized versions, so $V_n\to YG_\gamma(f)$ in probability. Joint convergence for finitely many test functions identifies the law of $M$ as that of $YG_\gamma$, with $Y$ independent of the field. In the ergodic case $Y$ is constant and equals $\E M(Q)$. Conversely an independent almost surely finite scalar times $G_\gamma$ satisfies~\eqref{eq:star}.
+\end{proof}
+
+\begin{remark}
+Without ergodicity the scalar is necessary, and it may have infinite moments of every order $1+\delta$. At $\gamma^2=2d$, Proposition~\ref{prop:intensity} shows that a solution with~\eqref{eq:count} is diffuse; uniqueness in the critical and frozen regimes remains open. In the dual phase the conjectured description fails for ergodic solutions when $d\ge2$ and $\sigma<1$, by the atomless ergodic solution of~\cite[Theorem~1.1 and Corollary~1.2]{Shm26}; the classification of ergodic solutions in the dual phase is open.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data or code are needed for the proofs.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The conjecture is due to Duplantier, Rhodes, Sheffield and Vargas~\cite{DRSV14} and Rhodes and Vargas~\cite{RV14}; the theory of Gaussian multiplicative chaos used here is theirs and Kahane's, the earlier classification under a moment assumption is due to Allez, Rhodes and Vargas~\cite{ARV}, and the stable construction to Barral, Jin, Rhodes and Vargas~\cite{BJRV}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ABM12}
+G.~Alsmeyer, J.~D.~Biggins and M.~Meiners,
+\emph{The functional equation of the smoothing transform},
+Ann. Probab. \textbf{40} (2012), 2069--2105. \url{https://doi.org/10.1214/11-AOP670}
+
+\bibitem{ARV}
+R.~Allez, R.~Rhodes and V.~Vargas,
+\emph{Lognormal $\star$-scale invariant random measures},
+Probab. Theory Related Fields \textbf{155} (2013), 751--788. \url{https://doi.org/10.1007/s00440-012-0412-9}
+
+\bibitem{AT07}
+R.~J.~Adler and J.~E.~Taylor,
+\emph{Random Fields and Geometry},
+Springer, New York, 2007.
+
+\bibitem{BJRV}
+J.~Barral, X.~Jin, R.~Rhodes and V.~Vargas,
+\emph{Gaussian multiplicative chaos and KPZ duality},
+Comm. Math. Phys. \textbf{323} (2013), 451--485. \url{https://doi.org/10.1007/s00220-013-1769-z}
+
+\bibitem{BGT87}
+N.~H.~Bingham, C.~M.~Goldie and J.~L.~Teugels,
+\emph{Regular Variation},
+Cambridge University Press, 1987.
+
+\bibitem{Bra93}
+R.~C.~Bradley,
+\emph{Equivalent mixing conditions for random fields},
+Ann. Probab. \textbf{21} (1993), 1921--1926. \url{https://doi.org/10.1214/aop/1176989004}
+
+\bibitem{DL83}
+R.~Durrett and T.~M.~Liggett,
+\emph{Fixed points of the smoothing transformation},
+Z. Wahrsch. Verw. Gebiete \textbf{64} (1983), 275--301. \url{https://doi.org/10.1007/BF00532962}
+
+\bibitem{DRSV14}
+B.~Duplantier, R.~Rhodes, S.~Sheffield and V.~Vargas,
+\emph{Critical Gaussian multiplicative chaos: convergence of the derivative martingale},
+Ann. Probab. \textbf{42} (2014), 1769--1808. \url{https://arxiv.org/abs/1206.1671}
+
+\bibitem{Fag}
+A.~Faggionato,
+\emph{An ergodic theorem with weights and applications to random measures, homogenization and hydrodynamics},
+Stochastic Process. Appl. \textbf{180} (2025), 104522. \url{https://doi.org/10.1016/j.spa.2024.104522}
+
+\bibitem{Fer70}
+X.~Fernique,
+\emph{Int\'egrabilit\'e des vecteurs gaussiens},
+C. R. Acad. Sci. Paris S\'er. A \textbf{270} (1970), 1698--1699.
+
+\bibitem{Kah85}
+J.-P.~Kahane,
+\emph{Sur le chaos multiplicatif},
+Ann. Sci. Math. Qu\'ebec \textbf{9} (1985), 105--150.
+
+\bibitem{NZ79}
+X.~X.~Nguyen and H.~Zessin,
+\emph{Ergodic theorems for spatial processes},
+Z. Wahrsch. Verw. Gebiete \textbf{48} (1979), 133--158.
+
+\bibitem{RSV14}
+R.~Rhodes, J.~Sohier and V.~Vargas,
+\emph{L\'evy multiplicative chaos and star scale invariant random measures},
+Ann. Probab. \textbf{42} (2014), 689--724. \url{https://arxiv.org/abs/1201.5219}
+
+\bibitem{RV14}
+R.~Rhodes and V.~Vargas,
+\emph{Gaussian multiplicative chaos and applications: a review},
+Probab. Surv. \textbf{11} (2014), 315--392; arXiv:1305.6221. \url{https://doi.org/10.1214/13-PS218}
+
+\bibitem{Shm26}
+Y.~Shmalo,
+\emph{A diffuse ergodic solution of the lognormal star equation in case 3 of the Rhodes--Vargas conjecture},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.24843445}
+
+\bibitem{vBE65}
+B.~von Bahr and C.-G.~Esseen,
+\emph{Inequalities for the $r$th absolute moment of a sum of random variables, $1\le r\le2$},
+Ann. Math. Statist. \textbf{36} (1965), 299--303.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
